@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cmorganti_Assignment_Module_3</title>
+</head>
+    <h1>Module 3 Assignment</h1>
+
+    <section>
+        <h2>Mess around with numbers! :3</h2>
+        <input id="num1" type="number" placeholder="Number 1">
+        <input id="num2" type="number" placeholder="Number 2">
+        <button id="addBtn">+ Add +</button>
+        <button id="mulBtn">x Multiply x</button>
+    </section>
+
+    <section>
+        <h2>Here's some gimicks! :3</h2>
+        <button id="showSimpleProp">Show simple object property</button>
+        <button id="personInfo">Show person info</button>
+        <button id="birthday">Happy birthday!</button>
+    </section>
+
+    <div id="output" style="white-space:pre-wrap;margin-top:1rem;border-top:1px solid #ffffff;padding-top:8px;"></div>
+
+    <script>
+        
+        function addNumbers(a, b) {
+            return a + b; 
+        }
+
+        
+        function multiplyAndFormat(a, b) {
+            const product = a * b;
+            return `Product: ${product}`;
+        }
+
+        
+        const simpleObj = {
+            status: 'active'
+        };
+
+        
+        const person = {
+            firstName: 'Greg',
+            lastName: 'Clinton',
+            age: 35,
+            fullName() { 
+                return `${this.firstName} ${this.lastName}`;
+            },
+            celebrateBirthday() { 
+                this.age += 1;
+                return this.age; 
+            }
+        };
+
+        
+        function describePerson(p) {
+            return `${p.fullName()} is ${p.age} years old.`;
+        }
+
+        
+        function show(msg) {
+            const out = document.getElementById('output');
+            out.textContent = msg;
+        }
+
+        
+        document.getElementById('addBtn').addEventListener('click', function () {
+            const a = Number(document.getElementById('num1').value) || 0;
+            const b = Number(document.getElementById('num2').value) || 0;
+            const sum = addNumbers(a, b); 
+            show(`Sum: ${sum}`);
+        });
+
+        document.getElementById('mulBtn').addEventListener('click', function () {
+            const a = Number(document.getElementById('num1').value) || 0;
+            const b = Number(document.getElementById('num2').value) || 0;
+            const formatted = multiplyAndFormat(a, b); 
+            show(formatted);
+        });
+
+        document.getElementById('showSimpleProp').addEventListener('click', function () {
+
+            show(`simpleObj.status = ${simpleObj.status}`);
+        });
+
+        document.getElementById('personInfo').addEventListener('click', function () {
+            
+            show(describePerson(person));
+        });
+
+        document.getElementById('birthday').addEventListener('click', function () {
+            
+            const newAge = person.celebrateBirthday();
+            show(`${person.fullName()} turned ${newAge}`);
+        });
+    </script>
+
+</body>
+</html>
